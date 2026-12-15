@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anjali Nair — Backend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:    #2DD4BF;
+  --teal-dim: rgba(45,212,191,0.10);
+  --teal-border: rgba(45,212,191,0.22);
+  --rose:    #FB7185;
+  --bg:      #080c10;
+  --bg2:     #0d1117;
+  --bg3:     #131c24;
+  --text:    #e2eaf4;
+  --muted:   #7a90a8;
+  --faint:   #3a4d60;
+  --font-d:  'Playfair Display', serif;
+  --font-b:  'Outfit', sans-serif;
+  --r:       10px;
+  --r-lg:    18px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 64px;
+  background: rgba(8,12,16,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(45,212,191,0.08);
+}
+.logo {
+  font-family: var(--font-d);
+  font-size: 22px; font-weight: 700; color: #fff;
+  letter-spacing: 0.3px;
+}
+.logo span { color: var(--teal); }
+.nav-links { display: flex; gap: 30px; list-style: none; }
+.nav-links a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  letter-spacing: 0.6px; text-transform: uppercase;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--teal); }
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 130px 64px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-grid {
+  width: 100%; max-width: 1140px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 340px;
+  gap: 60px; align-items: center;
+  position: relative; z-index: 2;
+}
+
+/* animated background mesh */
+.mesh {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 600px 400px at 80% 30%, rgba(45,212,191,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 400px 500px at 10% 70%, rgba(251,113,133,0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+/* floating orbs */
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(60px);
+  animation: drift 12s ease-in-out infinite alternate;
+  pointer-events: none; z-index: 0;
+}
+.orb1 { width:320px;height:320px; top:-80px; right:5%; background:rgba(45,212,191,0.06); animation-duration:14s; }
+.orb2 { width:240px;height:240px; bottom:5%; left:2%; background:rgba(251,113,133,0.05); animation-duration:10s; animation-delay:-4s; }
+@keyframes drift { from{transform:translate(0,0) scale(1);} to{transform:translate(30px,-20px) scale(1.08);} }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal-dim); color: var(--teal);
+  border: 1px solid var(--teal-border);
+  border-radius: 30px; padding: 5px 16px;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-tag::before { content:''; width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.5;transform:scale(1.4);} }
+
+.hero-name {
+  font-family: var(--font-d);
+  font-size: 62px; font-weight: 700; color: #fff; line-height: 1.08;
+  margin-bottom: 14px;
+}
+.hero-name span { color: var(--teal); }
+
+.typewriter-row {
+  font-size: 20px; color: var(--muted); margin-bottom: 22px;
+  min-height: 30px;
+}
+.typewriter-row em { color: var(--teal); font-style: normal; font-weight: 500; }
+.cur {
+  display: inline-block; width: 2px; height: .95em;
+  background: var(--teal); vertical-align: middle;
+  animation: blink .75s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0;} }
+
+.hero-bio {
+  font-size: 15px; color: var(--muted); max-width: 480px;
+  line-height: 1.85; margin-bottom: 30px;
+}
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+.btn-p {
+  background: var(--teal); color: #040e0c;
+  border: none; border-radius: var(--r); padding: 13px 26px;
+  font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font-b);
+  transition: opacity .2s, transform .15s;
+}
+.btn-p:hover { opacity:.85; transform:translateY(-2px); }
+.btn-o {
+  background: transparent; color: var(--teal);
+  border: 1px solid var(--teal-border); border-radius: var(--r);
+  padding: 13px 26px; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--font-b);
+  transition: background .2s, transform .15s;
+}
+.btn-o:hover { background: var(--teal-dim); transform:translateY(-2px); }
+.socials { display: flex; gap: 10px; }
+.soc {
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--teal-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); text-decoration: none; font-size: 17px;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+.soc:hover { background: var(--teal-dim); border-color: var(--teal); transform:scale(1.1); }
+
+/* hero card */
+.hero-card {
+  background: var(--bg3);
+  border: 1px solid rgba(45,212,191,0.12);
+  border-radius: var(--r-lg);
+  padding: 32px 26px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--rose));
+}
+.avatar {
+  width: 110px; height: 110px; border-radius: 50%;
+  border: 2.5px solid var(--teal);
+  background: linear-gradient(135deg, var(--bg2), #0a1a20);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-d); font-size: 38px; font-weight: 700;
+  color: var(--teal); margin: 0 auto 16px;
+}
+.hero-card-name {
+  font-family: var(--font-d); font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 4px;
+}
+.hero-card-role { font-size: 12px; color: var(--muted); margin-bottom: 18px; text-transform: uppercase; letter-spacing: 0.8px; }
+.stat-row { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 18px; }
+.stat { flex: 1; background: var(--bg2); border-radius: var(--r); padding: 10px 6px; }
+.stat-num { font-family: var(--font-d); font-size: 22px; font-weight: 700; color: var(--teal); }
+.stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.resume-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  background: var(--teal); color: #040e0c;
+  border-radius: var(--r); padding: 12px 20px;
+  font-size: 14px; font-weight: 600; font-family: var(--font-b);
+  text-decoration: none; margin-bottom: 14px;
+  transition: opacity .2s, transform .15s;
+}
+.resume-btn:hover { opacity: .85; transform: translateY(-2px); }
+.avail-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(45,212,191,0.08); color: var(--teal);
+  border: 1px solid var(--teal-border); border-radius: 30px;
+  padding: 6px 14px; font-size: 12px;
+}
+.avail-badge::before { content:''; width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 1.6s ease-in-out infinite; }
+
+/* ─── SECTIONS ─── */
+section { padding: 90px 64px; }
+section.alt { background: var(--bg2); }
+.inner { max-width: 1140px; margin: 0 auto; }
+.sec-head { text-align: center; margin-bottom: 56px; }
+.sec-head h2 { font-family: var(--font-d); font-size: 38px; font-weight: 700; color: #fff; }
+.sec-head h2 span { color: var(--teal); }
+.sec-line { width: 52px; height: 3px; background: linear-gradient(90deg,var(--teal),var(--rose)); border-radius: 2px; margin: 10px auto 10px; }
+.sec-head p { color: var(--muted); font-size: 14px; }
+
+/* ─── SKILLS ─── */
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.sk-card {
+  background: var(--bg3);
+  border: 1px solid rgba(45,212,191,0.10);
+  border-radius: var(--r-lg); padding: 22px;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+}
+.sk-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(45,212,191,0.08);
+}
+.sk-title {
+  font-family: var(--font-d); font-size: 14px; font-weight: 600;
+  color: var(--teal); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  background: rgba(45,212,191,0.07); color: #8fbfcc;
+  border: 1px solid rgba(45,212,191,0.15);
+  border-radius: 5px; padding: 3px 10px; font-size: 12px;
+}
+
+/* ─── EXPERIENCE ─── */
+.exp-list { display: flex; flex-direction: column; gap: 24px; max-width: 860px; margin: 0 auto; }
+.exp-card {
+  background: var(--bg3);
+  border: 1px solid rgba(45,212,191,0.10);
+  border-radius: var(--r-lg); padding: 28px 30px;
+  position: relative; overflow: hidden;
+  transition: border-color .25s, transform .2s;
+}
+.exp-card:hover { border-color: var(--teal); transform: translateX(4px); }
+.exp-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background: linear-gradient(to bottom, var(--teal), transparent);
+}
+.exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.exp-role { font-family: var(--font-d); font-size: 18px; font-weight: 600; color: #fff; }
+.exp-date {
+  background: var(--teal-dim); color: var(--teal);
+  border: 1px solid var(--teal-border);
+  border-radius: 20px; padding: 3px 12px; font-size: 11px; letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.exp-company { font-size: 13px; color: var(--teal); margin-bottom: 14px; font-weight: 500; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.exp-bullets li { font-size: 13px; color: var(--muted); line-height: 1.7; padding-left: 16px; position: relative; }
+.exp-bullets li::before { content:'›'; position:absolute; left:0; color:var(--teal); font-size:16px; line-height:1.5; }
+.exp-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.stack-tag {
+  background: rgba(45,212,191,0.06); color: #7aa8b4;
+  border: 1px solid rgba(45,212,191,0.12);
+  border-radius: 5px; padding: 2px 9px; font-size: 11px;
+}
+
+/* ─── PROJECTS ─── */
+.proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.proj-grid .proj-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: 560px; margin: 0 auto; width: 100%; }
+.proj-card {
+  background: var(--bg3);
+  border: 1px solid rgba(45,212,191,0.10);
+  border-radius: var(--r-lg); padding: 26px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: border-color .25s, transform .2s, box-shadow .2s;
+  position: relative; overflow: hidden;
+}
+.proj-card::after {
+  content:''; position:absolute; top:0; right:0;
+  width:80px; height:80px; border-radius: 0 var(--r-lg) 0 80px;
+  background: var(--teal-dim); opacity:0;
+  transition: opacity .3s;
+}
+.proj-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(45,212,191,0.07); }
+.proj-card:hover::after { opacity:1; }
+.proj-emoji { font-size: 30px; }
+.proj-title { font-family: var(--font-d); font-size: 16px; font-weight: 600; color: #fff; }
+.proj-period { font-size: 11px; color: var(--faint); }
+.proj-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.proj-links { display: flex; gap: 8px; margin-top: auto; }
+.pl {
+  font-size: 12px; color: var(--teal);
+  background: var(--teal-dim); border: 1px solid var(--teal-border);
+  border-radius: 6px; padding: 4px 12px; text-decoration: none;
+  transition: background .2s;
+}
+.pl:hover { background: rgba(45,212,191,0.18); }
+
+/* ─── CONTACT ─── */
+.contact-grid { display: grid; grid-template-columns: 260px 1fr; gap: 40px; max-width: 900px; margin: 0 auto; }
+.ci-list { display: flex; flex-direction: column; gap: 20px; }
+.ci-item { display: flex; align-items: center; gap: 14px; }
+.ci-ico {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--teal-dim); border: 1px solid var(--teal-border);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--teal); font-size: 17px;
+}
+.ci-lbl { font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: 0.5px; }
+.ci-val { font-size: 13px; color: var(--muted); }
+.ci-val a { color: var(--muted); text-decoration: none; transition: color .2s; }
+.ci-val a:hover { color: var(--teal); }
+.cf { display: flex; flex-direction: column; gap: 12px; }
+.cf-row { display: flex; gap: 12px; }
+.cf-row input { flex: 1; }
+input, textarea {
+  background: var(--bg3); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--r); padding: 12px 14px;
+  font-size: 13px; color: var(--text); font-family: var(--font-b);
+  width: 100%; outline: none; transition: border-color .2s;
+}
+input:focus, textarea:focus { border-color: var(--teal-border); }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+textarea { height: 110px; resize: none; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #050709; text-align: center; padding: 22px 64px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  font-size: 12px; color: var(--faint);
+}
+footer a { color: var(--teal); text-decoration: none; }
+
+/* ─── ANIMATIONS ─── */
+.fade { opacity:0; transform:translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+.fade.on { opacity:1; transform:none; }
+.fade-l { opacity:0; transform:translateX(-28px); transition: opacity .65s ease, transform .65s ease; }
+.fade-l.on { opacity:1; transform:none; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  nav { padding:14px 20px; }
+  .nav-links { display:none; }
+  #hero { padding:100px 20px 60px; }
+  .hero-grid { grid-template-columns:1fr; }
+  .hero-card { max-width:320px; margin:0 auto; }
+  .hero-name { font-size:42px; }
+  section { padding:60px 20px; }
+  .skills-grid { grid-template-columns:1fr 1fr; }
+  .proj-grid { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Anjali<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="about">
+  <div class="mesh"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Backend Engineer · Open to Opportunities</div>
+      <h1 class="hero-name">Anjali<br><span>Nair</span></h1>
+      <div class="typewriter-row">I build <em id="tw"></em><span class="cur"></span></div>
+      <p class="hero-bio">
+        Backend Developer with 4+ years building scalable Java &amp; Spring Boot systems
+        that serve enterprise clients. Passionate about clean APIs, distributed architecture, and AI-integrated backends.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-p" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects ↗</button>
+        <button class="btn-o" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+      </div>
+      <div class="socials">
+        <a class="soc" href="mailto:anjalinnair13@gmail.com" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+        </a>
+        <a class="soc" href="https://github.com/anjalinnair" target="_blank" title="GitHub">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+        </a>
+        <a class="soc" href="https://www.linkedin.com/in/anjalinnair13/" target="_blank" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        </a>
+        <a class="soc" href="tel:+918590864660" title="Phone">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card fade-l">
+      <div class="avatar">AN</div>
+      <div class="hero-card-name">Anjali Nair</div>
+      <div class="hero-card-role">Backend Developer</div>
+      <a class="resume-btn" href="https://drive.google.com/file/d/1L-HixCX1ddARQqjJXuDXCZeWH4Pqw4Vp/preview" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        Check Resume
+      </a>
+      <div class="avail-badge">Open to work</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" class="alt">
+  <div class="inner">
+    <div class="sec-head fade">
+      <h2>Technical <span>Skills</span></h2>
+      <div class="sec-line"></div>
+      <p>My toolkit for building robust backend systems</p>
+    </div>
+    <div class="skills-grid">
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.89 3L14.85 3.4L11.11 21L9.15 20.6L12.89 3M19.59 12L16 8.41V5.58L22.42 12L16 18.41V15.58L19.59 12M1.58 12L8 5.58V8.41L4.41 12L8 15.58V18.41L1.58 12Z"/></svg>
+          Languages
+        </div>
+        <div class="tags"><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span></div>
+      </div>
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7L12 12L22 7L12 2M2 17L12 22L22 17M2 12L12 17L22 12"/></svg>
+          Backend & Frameworks
+        </div>
+        <div class="tags"><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Spring Cloud</span><span class="tag">Spring MVC</span><span class="tag">Hibernate</span><span class="tag">Spring JDBC</span><span class="tag">REST APIs</span><span class="tag">OOP</span><span class="tag">Maven</span></div>
+      </div>
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C7.58 3 4 4.79 4 7V17C4 19.21 7.58 21 12 21S20 19.21 20 17V7C20 4.79 16.42 3 12 3M18 17C18 17.5 15.87 19 12 19S6 17.5 6 17V14.77C7.61 15.55 9.72 16 12 16S16.39 15.55 18 14.77V17M18 12.45C16.7 13.4 14.42 14 12 14C9.58 14 7.3 13.4 6 12.45V9.64C7.47 10.47 9.61 11 12 11S16.53 10.47 18 9.64V12.45M12 9C8.13 9 6 7.5 6 7S8.13 5 12 5 18 6.5 18 7 15.87 9 12 9Z"/></svg>
+          Databases
+        </div>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">DB2</span><span class="tag">pgvector</span></div>
+      </div>
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Middleware & Enterprise
+        </div>
+        <div class="tags"><span class="tag">IBM IID 8.5.6</span><span class="tag">WebSphere</span><span class="tag">IBM BPM</span><span class="tag">SOA</span><span class="tag">WebServices</span><span class="tag">SoapUI</span><span class="tag">WinSCP</span><span class="tag">PuTTY</span><span class="tag">Confluence</span></div>
+      </div>
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+          Cloud & DevOps
+        </div>
+        <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Eureka</span><span class="tag">Config Server</span><span class="tag">API Gateway</span><span class="tag">Zipkin</span></div>
+      </div>
+      <div class="sk-card fade">
+        <div class="sk-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2M7.5 13A2.5 2.5 0 0 0 5 15.5 2.5 2.5 0 0 0 7.5 18 2.5 2.5 0 0 0 10 15.5 2.5 2.5 0 0 0 7.5 13m9 0a2.5 2.5 0 0 0-2.5 2.5 2.5 2.5 0 0 0 2.5 2.5 2.5 2.5 0 0 0 2.5-2.5 2.5 2.5 0 0 0-2.5-2.5z"/></svg>
+          AI & Version Control
+        </div>
+        <div class="tags"><span class="tag">OpenAI API</span><span class="tag">Spring AI</span><span class="tag">RAG</span><span class="tag">JWT</span><span class="tag">OAuth2</span><span class="tag">Git</span><span class="tag">GitLab</span><span class="tag">GitHub</span><span class="tag">OpenFeign</span><span class="tag">ModelMapper</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience">
+  <div class="inner">
+    <div class="sec-head fade">
+      <h2>Work <span>Experience</span></h2>
+      <div class="sec-line"></div>
+      <p>My professional journey</p>
+    </div>
+    <div class="exp-list">
+
+      <div class="exp-card fade">
+        <div class="exp-top">
+          <div class="exp-role">Back-end Developer</div>
+          <div class="exp-date">05 Apr 2022 – 29 Apr 2024</div>
+        </div>
+        <div class="exp-company">Tata Consultancy Services — Mumbai, India</div>
+        <ul class="exp-bullets">
+          <li>Engineered and optimized back-end code for seamless employee onboarding and offboarding processes, boosting operational efficiency by 30%.</li>
+          <li>Leveraged Spring Boot to enhance efficiency and enable real-time configuration generation using SQL queries, reducing manual intervention by 60%.</li>
+          <li>Automated critical backend workflows, minimizing errors in employee management and streamlining high-performance back-end operations.</li>
+          <li>Enhanced system reliability and scalability through rigorous testing and performance tuning of back-end components, reducing response times by 35%.</li>
+          <li>Implemented comprehensive logging and monitoring solutions, improving visibility and traceability of all backend operations.</li>
+          <li>Collaborated with cross-functional teams to integrate new features, ensuring alignment with overall project goals and user requirements.</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stack-tag">Java</span><span class="stack-tag">Spring Boot</span><span class="stack-tag">PostgreSQL</span><span class="stack-tag">REST APIs</span><span class="stack-tag">Tomcat</span><span class="stack-tag">Postman</span><span class="stack-tag">JUnit</span><span class="stack-tag">Mockito</span><span class="stack-tag">pgAdmin4</span><span class="stack-tag">STS</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade">
+        <div class="exp-top">
+          <div class="exp-role">Middleware Developer</div>
+          <div class="exp-date">01 Oct 2020 – 29 Apr 2024</div>
+        </div>
+        <div class="exp-company">Tata Consultancy Services — Mumbai, India</div>
+        <ul class="exp-bullets">
+          <li>Drove strategic middleware initiatives using IBM Integration Designer (v8.5.6) and SQL, delivering robust, scalable solutions that enhanced system performance and operational efficiency.</li>
+          <li>Led comprehensive requirement analysis and planning, executing advanced middleware mediation modules that streamlined complex data transformations, significantly improving data accuracy and process automation.</li>
+          <li>Orchestrated deployment of high-performance modules on WebSphere, ensuring seamless integration, improved system reliability, and minimized downtime by 30%.</li>
+          <li>Optimized system connectivity leveraging JDBC, Email, Siebel, and Flatfile adaptors, improving communication between systems and enhancing data processing speed.</li>
+          <li>Led and mentored a team of 4, managing client interactions, mapping business process flows, and delivering optimized solutions that boosted team productivity and client satisfaction.</li>
+          <li>Demonstrated expertise in REST APIs, Java utilities, performance tuning, and troubleshooting, significantly enhancing system performance and stability.</li>
+          <li>Excelled in Java/Java EE, SOA, and WebServices technologies, driving successful project outcomes through innovative solutions and strong technical leadership.</li>
+          <li>Collaborated with cross-functional agile teams, fostering innovation and consistently delivering high-impact solutions on time while exceeding client expectations.</li>
+        </ul>
+        <div class="exp-stack">
+          <span class="stack-tag">Java 8</span><span class="stack-tag">Java EE</span><span class="stack-tag">IBM IID 8.5.6</span><span class="stack-tag">WebSphere</span><span class="stack-tag">SOA</span><span class="stack-tag">WebServices</span><span class="stack-tag">JDBC Adaptor</span><span class="stack-tag">JUnit</span><span class="stack-tag">TestSuite</span><span class="stack-tag">SoapUI</span><span class="stack-tag">WinSCP</span><span class="stack-tag">PuTTY</span><span class="stack-tag">Jenkins</span><span class="stack-tag">GitLab</span><span class="stack-tag">JIRA</span><span class="stack-tag">Confluence</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" class="alt">
+  <div class="inner">
+    <div class="sec-head fade">
+      <h2>Featured <span>Projects</span></h2>
+      <div class="sec-line"></div>
+      <p>Things I've built</p>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card fade">
+        <div class="proj-emoji">🏥</div>
+        <div>
+          <div class="proj-title">AI-Powered Hospital Management System</div>
+          <div class="proj-period">Mar 2026 – Jun 2026</div>
+        </div>
+        <p class="proj-desc">Enterprise-grade REST API integrating Spring AI, OpenAI and pgvector for RAG-based patient history search, automated clinical note extraction, and AI-assisted triage — shrinking manual data entry by 70%. Secured with Spring Security, JWT and OAuth2 for granular RBAC.</p>
+        <div class="tags" style="margin-top:4px">
+          <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">JWT</span><span class="tag">OAuth2</span><span class="tag">pgvector</span><span class="tag">OpenAI API</span><span class="tag">Spring AI</span>
+        </div>
+        <div class="proj-links">
+          <a class="pl" href="https://github.com/anjalinnair/ai-powered-hospitalManagementSystem" target="_blank">⬡ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-emoji">🚂</div>
+        <div>
+          <div class="proj-title">RailNexus Cloud Railway Platform</div>
+          <div class="proj-period">Jan 2026 – Jun 2026</div>
+        </div>
+        <p class="proj-desc">Spring Boot microservices railway platform with a custom API Gateway and stateless JWT + Spring Security auth blocking 100% unauthorized access under 5ms token latency. MongoDB unique indexes &amp; Docker Compose eliminate seat double-booking via Saga rollbacks, with automated CI/CD pipeline for Maven builds and image delivery.</p>
+        <div class="tags" style="margin-top:4px">
+          <span class="tag">Spring Boot</span><span class="tag">Microservices</span><span class="tag">JWT</span><span class="tag">Spring Security</span><span class="tag">MongoDB</span><span class="tag">Docker</span><span class="tag">CI/CD</span>
+        </div>
+        <div class="proj-links">
+          <a class="pl" href="https://github.com/anjalinnair/railnexus-cloud-railway-platform" target="_blank">⬡ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-emoji">🎬</div>
+        <div>
+          <div class="proj-title">Video Streaming Application</div>
+          <div class="proj-period">Jun 2025 – Nov 2025</div>
+        </div>
+        <p class="proj-desc">Cloud-native video streaming platform with Spring Boot &amp; microservices, directing traffic through API Gateway, powering service discovery with Eureka, and centralizing config via Spring Cloud Config Server. Containerized with Docker, deployed on Kubernetes, with Zipkin tracing and MySQL optimizations cutting load times by 25%.</p>
+        <div class="tags" style="margin-top:4px">
+          <span class="tag">Spring Cloud</span><span class="tag">Microservices</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Zipkin</span><span class="tag">MySQL</span>
+        </div>
+        <div class="proj-links">
+          <a class="pl" href="https://github.com/anjalinnair/java-videoStreamingApp" target="_blank">⬡ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-emoji">❓</div>
+        <div>
+          <div class="proj-title">Quiz Application</div>
+          <div class="proj-period">Dec 2024 – Apr 2025</div>
+        </div>
+        <p class="proj-desc">Interactive quiz platform for creation, participation, and result management with optimised DB schema cutting query time by 30%. Spring Cloud architecture (Eureka, API Gateway, Service Registry) with custom Servlet Filters for Bearer Token security and client-side load balancing via OpenFeign.</p>
+        <div class="tags" style="margin-top:4px">
+          <span class="tag">Spring Boot</span><span class="tag">Spring Cloud</span><span class="tag">Spring Security</span><span class="tag">OpenFeign</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span>
+        </div>
+        <div class="proj-links">
+          <a class="pl" href="https://github.com/anjalinnair/java-quizApplication" target="_blank">⬡ GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card fade">
+        <div class="proj-emoji">💼</div>
+        <div>
+          <div class="proj-title">Job Portal Web Application</div>
+          <div class="proj-period">Jun 2024 – Nov 2024</div>
+        </div>
+        <p class="proj-desc">Secure job portal with Spring Security RBAC — recruiters post &amp; manage jobs; candidates search &amp; apply. Fine-tuned search &amp; dashboard queries improved DB efficiency by 35%.</p>
+        <div class="tags" style="margin-top:4px">
+          <span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">Hibernate</span><span class="tag">PostgreSQL</span><span class="tag">Maven</span>
+        </div>
+        <div class="proj-links">
+          <a class="pl" href="https://github.com/anjalinnair/java-jobPortalWebApp" target="_blank">⬡ GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact">
+  <div class="inner">
+    <div class="sec-head fade">
+      <h2>Get In <span>Touch</span></h2>
+      <div class="sec-line"></div>
+      <p>Open to full-time roles and interesting backend challenges</p>
+    </div>
+    <div class="contact-grid">
+      <div class="ci-list fade-l">
+        <div class="ci-item">
+          <div class="ci-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+          </div>
+          <div>
+            <div class="ci-lbl">Email</div>
+            <div class="ci-val"><a href="mailto:anjalinnair13@gmail.com">anjalinnair13@gmail.com</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36 2 2 0 0 1 3.58 1.18h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.73a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="ci-lbl">Phone</div>
+            <div class="ci-val"><a href="tel:+918590864660">+91 85908 64660</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.7.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+          </div>
+          <div>
+            <div class="ci-lbl">GitHub</div>
+            <div class="ci-val"><a href="https://github.com/anjalinnair" target="_blank" rel="noopener">github.com/anjalinnair</a></div>
+          </div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="ci-lbl">Location</div>
+            <div class="ci-val">Kerala, India 🇮🇳</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="cf fade" onsubmit="return false;">
+        <div class="cf-row">
+          <input type="text" placeholder="Your name" />
+          <input type="email" placeholder="Your email" />
+        </div>
+        <input type="text" placeholder="Subject" />
+        <textarea placeholder="Your message…"></textarea>
+        <button class="btn-p" style="align-self:flex-start;">Send Message ↗</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Anjali Nair &nbsp;·&nbsp; Built with HTML, CSS &amp; JavaScript &nbsp;·&nbsp; 
+    <a href="mailto:anjalinnair13@gmail.com">anjalinnair13@gmail.com</a>
+  </p>
+</footer>
+
+<script>
+// Typewriter
+const roles = [
+  "Scalable REST APIs",
+  "Microservices Architectures",
+  "AI-Integrated Backends",
+  "Secure Spring Boot Apps",
+  "Cloud-Native Systems"
+];
+let ri=0, ci=0, del=false;
+const tw = document.getElementById('tw');
+function type(){
+  const w = roles[ri];
+  if(!del){ tw.textContent = w.slice(0,++ci); if(ci===w.length){del=true;setTimeout(type,1800);return;} }
+  else { tw.textContent = w.slice(0,--ci); if(ci===0){del=false;ri=(ri+1)%roles.length;} }
+  setTimeout(type, del?48:75);
+}
+type();
+
+// Scroll fade
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('on'), i*90);
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade,.fade-l').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
